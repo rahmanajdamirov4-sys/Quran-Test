@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Коран — чтение и заучивание</title>
+<title>Мусхаф — Коран, чтение и заучивание</title>
 <meta name="theme-color" content="#22160f">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,6 +97,74 @@ nav button{font-size:10px}nav button .ar{font-size:17px}
 .w.nw{background:var(--glow)!important}
 .w.nx:not(.on){background:var(--acc);opacity:.45;animation:pls 1.3s ease-in-out infinite}
 @keyframes pls{50%{opacity:.16}}
+
+/* Мусхаф — refined cream / chocolate / gold interface */
+:root{
+  --gold:#a8793e;
+  --glass:color-mix(in srgb,var(--card) 82%,transparent);
+  --glass-line:color-mix(in srgb,var(--acc) 24%,transparent);
+  --shadow-soft:0 10px 28px rgba(57,36,19,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --gold:#d4ad70;
+    --glass:color-mix(in srgb,var(--card) 82%,transparent);
+    --glass-line:color-mix(in srgb,var(--acc) 30%,transparent);
+    --shadow-soft:0 12px 30px rgba(0,0,0,.18);
+  }
+}
+:root[data-theme="dark]{
+  --gold:#d4ad70;
+  --glass:color-mix(in srgb,var(--card) 82%,transparent);
+  --glass-line:color-mix(in srgb,var(--acc) 30%,transparent);
+  --shadow-soft:0 12px 30px rgba(0,0,0,.18);
+}
+body{background-attachment:fixed}
+header .ar{font-weight:700;letter-spacing:.015em;text-shadow:0 1px 0 color-mix(in srgb,var(--gold) 12%,transparent)}
+.orn{opacity:.82}
+#th{border-color:var(--glass-line);background:var(--glass);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:var(--shadow-soft)}
+select,input{box-shadow:0 2px 8px rgba(60,38,18,.025);transition:border-color .2s,box-shadow .2s}
+select:focus-visible,input:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.ay,.help,.tfx,.ac,.sheet{box-shadow:var(--shadow-soft)}
+.ay{background:color-mix(in srgb,var(--card) 94%,var(--gold) 6%);border-color:color-mix(in srgb,var(--line) 78%,var(--gold) 22%)}
+.ay .ar,.aa,.help .ar{font-weight:700;letter-spacing:.005em}
+.no,.vn{border-color:var(--gold);color:var(--ink)}
+.no{background:color-mix(in srgb,var(--vnf) 78%,var(--gold) 22%)}
+.b,.fs button,.ab2,.ub{transition:transform .18s ease,background .22s ease,border-color .22s ease,box-shadow .22s ease}
+.b{box-shadow:0 2px 8px rgba(60,38,18,.045)}
+.b:active,.fs button:active,.ab2:active{transform:translateY(1px) scale(.985)}
+.b:not(.ghost){border-color:var(--gold)}
+.seg button.on{box-shadow:0 3px 10px color-mix(in srgb,var(--acc) 22%,transparent)}
+nav{
+  background:var(--glass);
+  border-top:1px solid var(--glass-line);
+  box-shadow:0 -8px 28px rgba(48,31,18,.08);
+  -webkit-backdrop-filter:blur(18px) saturate(1.25);
+  backdrop-filter:blur(18px) saturate(1.25);
+  padding-top:8px;
+}
+nav button{min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+nav button .ar{font-weight:700}
+nav button.on{color:var(--gold)}
+nav button.on::after{content:"";display:block;width:18px;height:2px;border-radius:2px;background:var(--gold);margin-top:2px}
+.vbar{
+  background:var(--glass);
+  border-bottom:1px solid var(--glass-line);
+  box-shadow:0 5px 18px rgba(48,31,18,.045);
+  -webkit-backdrop-filter:blur(14px);
+  backdrop-filter:blur(14px);
+}
+.pgv{box-shadow:var(--shadow-soft)}
+@media(max-width:420px){
+  .ay{gap:9px;padding:10px 11px}
+  .ay .ar{font-size:29px;line-height:1.9}
+  .bar{gap:6px}
+  nav{padding-left:6px;padding-right:6px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
+
 </style>
 </head>
 <body>
