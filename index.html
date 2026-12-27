@@ -1,147 +1,43 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f3e8d3">
-<title>Мусхаф — Коран</title>
-<style>
-:root{color-scheme:light}
-*{box-sizing:border-box}
-html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120e}
-#app{display:block;width:100%;height:100%;height:100dvh;border:0;background:#f3e8d3}
-</style>
-</head>
-<body>
-<iframe id="app" title="Мусхаф — Коран" src="./app-core.html"></iframe>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f3e8d3"><title>Мусхаф — Коран</title>
+<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#17120e}#app{display:block;width:100%;height:100%;height:100dvh;border:0;background:#f3e8d3}</style></head>
+<body><iframe id="app" title="Мусхаф — Коран" src="./app-core.html"></iframe>
 <script>
-(function(){
-const frame=document.getElementById('app');
-frame.addEventListener('load',function(){
- const w=frame.contentWindow,d=frame.contentDocument;
- if(!w||!d||d.getElementById('mushaf-ui-style'))return;
- const style=d.createElement('style');style.id='mushaf-ui-style';
- style.textContent=`
- :root{--bg:#f4ead8!important;--card:#fff8eb!important;--ink:#392516!important;--soft:#80674d!important;--acc:#98652f!important;--btn:#fff8eb!important;--line:#dfc9a5!important;--gold:#b58a4d}
- :root[data-theme="dark"]{--bg:#1d1712!important;--card:#292019!important;--ink:#f2e5ce!important;--soft:#bca483!important;--acc:#d4ad70!important;--btn:#1d1712!important;--line:#49372a!important}
- body{min-height:100%;padding:0 0 calc(92px + env(safe-area-inset-bottom,0px))!important;background-color:var(--bg)!important;background-image:var(--pat)!important;background-attachment:fixed!important;font-family:Georgia,'Lora',serif!important}
- header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left!important;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px!important;background:color-mix(in srgb,var(--card) 86%,transparent);border-bottom:1px solid var(--line);box-shadow:0 5px 22px rgba(62,40,20,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
- header .brand{display:flex;align-items:center;gap:12px;min-width:0}
- header .brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:16px 16px 8px 8px;color:var(--acc);background:var(--bg);font-size:27px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--gold) 14%,transparent)}
- header .brand-title{font:700 27px/1.1 Georgia,serif;color:var(--ink);letter-spacing:.01em}
- header .brand-sub{font:10px/1.5 Georgia,serif;color:var(--soft);letter-spacing:.12em;margin-top:4px}
- #th{position:static!important;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--acc)!important;font-size:20px!important;box-shadow:0 4px 14px rgba(60,40,20,.07)}
- .mushaf-head-actions{display:flex;gap:8px;align-items:center}
- .mushaf-icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--acc);font-size:20px}
- .mushaf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 14px 14px;padding:5px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 5px 18px rgba(60,40,20,.06)}
- .mushaf-tabs button{border:0;border-radius:13px;background:transparent;color:var(--soft);font:600 14px Georgia,serif;padding:11px 5px}
- .mushaf-tabs button.active{background:var(--acc);color:var(--btn);box-shadow:0 4px 12px rgba(100,65,30,.18)}
- main{max-width:760px!important;margin:0 auto!important;padding:0 12px!important}
- #bar{display:flex;gap:6px;margin:8px 2px 10px!important}
- #bar select{font-size:13px;padding:8px 7px;border-radius:12px;background:var(--card);border-color:var(--line)}
- #rb{display:none!important}
- .study-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 2px 14px}
- .study-shortcuts button{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);padding:11px 12px;font:600 13px Georgia,serif;box-shadow:0 4px 14px rgba(60,40,20,.05)}
- .study-shortcuts span{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font-size:18px}
- .pane{padding-bottom:18px}
- .sheet{background:var(--card)!important;border:2px solid var(--gold)!important;border-radius:12px!important;padding:14px 12px 12px!important;box-shadow:0 8px 24px rgba(60,40,20,.10)!important}
- .sheet .pt{border-bottom:1px solid var(--line);font-size:13px;padding:5px 4px 10px;margin-bottom:12px}
- .mt{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',serif!important}
- .ln{line-height:2.35!important}
- .sh2,.sh{border:1px solid var(--gold)!important;border-radius:10px!important;background:color-mix(in srgb,var(--gold) 9%,var(--card))!important;color:var(--acc)!important;padding:9px!important;margin:10px 0!important}
- .vn{background:color-mix(in srgb,var(--gold) 16%,var(--card))!important;border:1px solid var(--gold)!important;color:var(--ink)!important}
- .pgv{border:2px solid var(--gold)!important;border-radius:12px!important;overflow:hidden!important;background:var(--card)!important;box-shadow:0 8px 24px rgba(60,40,20,.10)!important}
- .pim{width:100%!important;height:auto!important}
- .pgc{margin:12px 0 16px!important}
- .pgc .b{border-radius:50%!important;min-width:48px;min-height:48px;background:var(--card)!important;color:var(--acc)!important;border:1px solid var(--gold)!important}
- .pgc .lbl{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:9px 16px;font-weight:700;color:var(--ink)}
- .ctl .b{border-radius:13px!important}
- .ay,.tfx,.ac,.help{background:var(--card)!important;border-color:var(--line)!important}
- .ay .ar,.aa,.help .ar{font-weight:700}
- nav#nv{display:none!important}
- .mushaf-bottom-nav{position:fixed;z-index:99;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 5px;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--card) 91%,transparent);box-shadow:0 8px 28px rgba(48,31,18,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
- .mushaf-bottom-nav button{border:0;border-radius:17px;background:transparent;color:var(--soft);padding:7px 2px 5px;font:11px Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
- .mushaf-bottom-nav button .ico{font-size:21px;line-height:1.2}
- .mushaf-bottom-nav button.active{background:var(--acc);color:var(--btn);font-weight:700}
- .mushaf-extra{display:none;padding:4px 2px 22px}
- .mushaf-extra.on{display:block;animation:in .25s ease both}
- .mushaf-extra h2{color:var(--acc);font-size:21px;margin:10px 0 16px}
- .bookmark-item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}
- .bookmark-item button{border:0;background:transparent;color:var(--acc);font:inherit}
- .settings-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}
- .settings-card label{display:block;color:var(--soft);font-size:13px;margin-bottom:8px}
- .settings-card select{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}
- .mushaf-empty{text-align:center;color:var(--soft);padding:35px 12px;background:var(--card);border:1px dashed var(--line);border-radius:16px}
- .lic{display:none!important}
- @media(max-width:390px){header .brand-title{font-size:24px}.mushaf-tabs button{font-size:12px;padding:10px 3px}.mushaf-bottom-nav button{font-size:10px}.mushaf-bottom-nav button .ico{font-size:19px}}
- `;
- d.head.appendChild(style);
- const header=d.querySelector('header');
- if(header){
-  header.innerHTML='<div class="brand"><div class="brand-mark">۞</div><div><div class="brand-title">Мусхаф</div><div class="brand-sub">ЧТЕНИЕ · ЗАУЧИВАНИЕ · ДУА</div></div></div><div class="mushaf-head-actions"><button id="th" aria-label="Сменить тему">◐</button><button class="mushaf-icon-btn" aria-label="Закладки" id="head-bookmark">♧</button></div>';
-  d.getElementById('th').onclick=()=>{const root=d.documentElement;const dark=root.dataset.theme?root.dataset.theme==='dark':w.matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark';};
-  d.getElementById('head-bookmark').onclick=()=>w.show('bookmarks');
- }
- const main=d.querySelector('main');
- const tabs=d.createElement('div');tabs.className='mushaf-tabs';tabs.innerHTML='<button data-route="read" class="active">◧ &nbsp;Коран</button><button data-route="bookmarks">♧ &nbsp;Закладки</button><button data-route="adh">♧ &nbsp;Дуа</button>';
- header.insertAdjacentElement('afterend',tabs);
- const shortcuts=d.createElement('div');shortcuts.className='study-shortcuts';shortcuts.innerHTML='<button data-route="mem"><span>۞</span><div>Заучивание<small style="display:block;color:var(--soft);font-weight:400">Хифз Корана</small></div></button><button data-route="rep"><span>↻</span><div>Повторение<small style="display:block;color:var(--soft);font-weight:400">Закрепить аяты</small></div></button>';
- d.getElementById('rb').insertAdjacentElement('afterend',shortcuts);
- const extra=d.createElement('section');extra.className='mushaf-extra';extra.id='mushaf-extra';
- main.appendChild(extra);
- const bottom=d.createElement('nav');bottom.className='mushaf-bottom-nav';bottom.innerHTML='<button data-route="read" class="active"><span class="ico">⌂</span>Главная</button><button data-route="srch"><span class="ico">⌕</span>Поиск</button><button data-route="bookmarks"><span class="ico">♧</span>Закладки</button><button data-route="adh"><span class="ico">♧</span>Дуа</button><button data-route="settings"><span class="ico">⚙</span>Настройки</button>';
- d.body.appendChild(bottom);
- const getMarks=()=>{try{return JSON.parse(w.localStorage.getItem('mushaf_bookmarks')||'[]')}catch(e){return[]}};
- const putMarks=x=>{try{w.localStorage.setItem('mushaf_bookmarks',JSON.stringify(x))}catch(e){}};
- function renderMarks(){
-  const marks=getMarks();
-  extra.innerHTML='<h2>Сохранённые аяты</h2>'+(marks.length?marks.map((m,i)=>'<div class="bookmark-item"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+m.name+' · аят '+(m.a+1)+'</b><button data-del="'+i+'">Удалить</button></div><div class="ar" dir="rtl" style="font-size:24px;line-height:2;margin:8px 0">'+m.text+'</div><button data-open="'+i+'">Открыть аят →</button></div>').join(''):'<div class="mushaf-empty">Здесь будут аяты, которые вы сохраните закладкой.</div>');
-  extra.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const m=getMarks()[+b.dataset.open];if(m){extra.classList.remove('on');w.openAy(m.s,m.a);w.show('read');route('read')}}); 
-  extra.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const m=getMarks();m.splice(+b.dataset.del,1);putMarks(m);renderMarks()});
- }
- function renderSettings(){
-  extra.innerHTML='<h2>Настройки</h2><div class="settings-card"><label>Чтец Корана</label></div><div class="settings-card"><label>Оформление</label><button id="theme-choice" class="b ghost" style="width:100%">Переключить светлую / тёмную тему</button></div><div class="settings-card"><label>Режим страницы</label><button id="orientation-choice" class="b ghost" style="width:100%">↔ Поворот экрана</button></div><p class="lbl" style="text-align:center">Выбор чтеца влияет на озвучивание аятов. Аудио загружается при подключении к интернету.</p>';
-  const rb=d.getElementById('rb'),sel=d.getElementById('rc');
-  if(rb){rb.style.display='block';rb.style.margin='0';const card=extra.querySelector('.settings-card');card.appendChild(rb)}
-  extra.querySelector('#theme-choice').onclick=()=>d.getElementById('th').click();
-  extra.querySelector('#orientation-choice').onclick=()=>w.rotateScreen();
- }
- function route(t){
-  const isExtra=t==='bookmarks'||t==='settings';
-  extra.classList.toggle('on',isExtra);
-  shortcuts.style.display=t==='read'?'grid':'none';
-  d.querySelectorAll('.pane').forEach(p=>p.style.display=isExtra?'none':'');
-  if(isExtra){
-   d.querySelectorAll('.pane').forEach(p=>p.classList.remove('on'));
-   if(t==='bookmarks')renderMarks();else renderSettings();
-  }else{
-   extra.classList.remove('on');
-   w.show(t);
-  }
-  tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.route===t||(t==='read'&&b.dataset.route==='read')));
-  bottom.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.route===t||(t==='read'&&b.dataset.route==='read')));
-  if(t==='adh')tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.route==='adh'));
- }
- w.show=function(t){route(t)};
- tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>route(b.dataset.route));
- bottom.querySelectorAll('button').forEach(b=>b.onclick=()=>route(b.dataset.route));
- const oldTf=w.tf;
- w.tf=function(si,ai){
-  oldTf(si,ai);
-  setTimeout(()=>{
-   const pane=d.getElementById('taf');if(!pane||pane.querySelector('#save-current-ayah'))return;
-   const s=w.S&&w.S[si];if(!s)return;
-   const btn=d.createElement('button');btn.id='save-current-ayah';btn.className='b ghost';btn.textContent='♧ Сохранить аят';
-   btn.onclick=()=>{
-    const marks=getMarks();if(!marks.some(m=>m.s===si&&m.a===ai)){marks.unshift({s:si,a:ai,name:s.name,text:s.a[ai]});putMarks(marks)}
-    btn.textContent='✓ Аят сохранён';
-   };
-   const controls=pane.querySelector('.ctl');if(controls)controls.appendChild(btn);else pane.prepend(btn);
-  },80);
- };
- route('read');
-});
-})();
-</script>
-</body>
-</html>
+(function(){const frame=document.getElementById('app');frame.addEventListener('load',function(){
+const w=frame.contentWindow,d=frame.contentDocument;if(!w||!d||d.getElementById('mushaf-ui-style'))return;
+const style=d.createElement('style');style.id='mushaf-ui-style';style.textContent=`
+:root{--bg:#f4ead8!important;--card:#fff8eb!important;--ink:#392516!important;--soft:#80674d!important;--acc:#98652f!important;--btn:#fff8eb!important;--line:#dfc9a5!important;--gold:#b58a4d}
+:root[data-theme="dark"]{--bg:#1d1712!important;--card:#292019!important;--ink:#f2e5ce!important;--soft:#bca483!important;--acc:#d4ad70!important;--btn:#1d1712!important;--line:#49372a!important}
+body{min-height:100%;padding:0 0 calc(92px + env(safe-area-inset-bottom,0px))!important;background-color:var(--bg)!important;background-image:var(--pat)!important;background-attachment:fixed!important;font-family:Georgia,'Lora',serif!important}
+header{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;text-align:left!important;padding:calc(12px + env(safe-area-inset-top,0px)) 18px 12px!important;background:color-mix(in srgb,var(--card) 86%,transparent);border-bottom:1px solid var(--line);box-shadow:0 5px 22px rgba(62,40,20,.06);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+header .brand{display:flex;align-items:center;gap:12px;min-width:0}header .brand-mark{width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--gold);border-radius:16px 16px 8px 8px;color:var(--acc);background:var(--bg);font-size:27px;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--gold) 14%,transparent)}
+header .brand-title{font:700 27px/1.1 Georgia,serif;color:var(--ink)}header .brand-sub{font:10px/1.5 Georgia,serif;color:var(--soft);letter-spacing:.12em;margin-top:4px}
+#th{position:static!important;flex:0 0 42px;width:42px;height:42px;border:1px solid var(--line)!important;background:var(--card)!important;color:var(--acc)!important;font-size:20px!important;box-shadow:0 4px 14px rgba(60,40,20,.07)}
+.mushaf-head-actions{display:flex;gap:8px;align-items:center}.mushaf-icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:var(--card);color:var(--acc);font-size:20px}
+.mushaf-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:12px 14px 14px;padding:5px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--card) 88%,transparent);box-shadow:0 5px 18px rgba(60,40,20,.06)}
+.mushaf-tabs button{border:0;border-radius:13px;background:transparent;color:var(--soft);font:600 14px Georgia,serif;padding:11px 5px}.mushaf-tabs button.active{background:var(--acc);color:var(--btn);box-shadow:0 4px 12px rgba(100,65,30,.18)}
+main{max-width:760px!important;margin:0 auto!important;padding:0 12px!important}#bar{display:flex;gap:6px;margin:8px 2px 10px!important}#bar select{font-size:13px;padding:8px 7px;border-radius:12px;background:var(--card);border-color:var(--line)}#rb{display:none!important}
+.study-shortcuts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 2px 14px}.study-shortcuts button{display:flex;align-items:center;gap:9px;text-align:left;border:1px solid var(--line);border-radius:15px;background:var(--card);color:var(--ink);padding:11px 12px;font:600 13px Georgia,serif;box-shadow:0 4px 14px rgba(60,40,20,.05)}.study-shortcuts span{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--acc) 14%,var(--card));color:var(--acc);font-size:18px}
+.pane{padding-bottom:18px}.sheet{background:var(--card)!important;border:2px solid var(--gold)!important;border-radius:12px!important;padding:14px 12px 12px!important;box-shadow:0 8px 24px rgba(60,40,20,.10)!important}.sheet .pt{border-bottom:1px solid var(--line);font-size:13px;padding:5px 4px 10px;margin-bottom:12px}.mt{font-family:'Amiri Quran','Scheherazade New','Traditional Arabic',serif!important}.ln{line-height:2.35!important}
+.sh2,.sh{border:1px solid var(--gold)!important;border-radius:10px!important;background:color-mix(in srgb,var(--gold) 9%,var(--card))!important;color:var(--acc)!important;padding:9px!important;margin:10px 0!important}.vn{background:color-mix(in srgb,var(--gold) 16%,var(--card))!important;border:1px solid var(--gold)!important;color:var(--ink)!important}
+.pgv{border:2px solid var(--gold)!important;border-radius:12px!important;overflow:hidden!important;background:var(--card)!important;box-shadow:0 8px 24px rgba(60,40,20,.10)!important}.pim{width:100%!important;height:auto!important}.pgc{margin:12px 0 16px!important}.pgc .b{border-radius:50%!important;min-width:48px;min-height:48px;background:var(--card)!important;color:var(--acc)!important;border:1px solid var(--gold)!important}.pgc .lbl{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:9px 16px;font-weight:700;color:var(--ink)}.ctl .b{border-radius:13px!important}
+.ay,.tfx,.ac,.help{background:var(--card)!important;border-color:var(--line)!important}.ay .ar,.aa,.help .ar{font-weight:700}nav#nv{display:none!important}
+.mushaf-bottom-nav{position:fixed;z-index:99;left:10px;right:10px;bottom:calc(8px + env(safe-area-inset-bottom,0px));display:grid;grid-template-columns:repeat(5,1fr);gap:2px;padding:7px 5px;border:1px solid var(--line);border-radius:24px;background:color-mix(in srgb,var(--card) 91%,transparent);box-shadow:0 8px 28px rgba(48,31,18,.16);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.mushaf-bottom-nav button{border:0;border-radius:17px;background:transparent;color:var(--soft);padding:7px 2px 5px;font:11px Georgia,serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}.mushaf-bottom-nav button .ico{font-size:21px;line-height:1.2}.mushaf-bottom-nav button.active{background:var(--acc);color:var(--btn);font-weight:700}
+.mushaf-extra{display:none;padding:4px 2px 22px}.mushaf-extra.on{display:block;animation:in .25s ease both}.mushaf-extra h2{color:var(--acc);font-size:21px;margin:10px 0 16px}.bookmark-item{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px;margin:10px 0}.bookmark-item button{border:0;background:transparent;color:var(--acc);font:inherit}.settings-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0}.settings-card label{display:block;color:var(--soft);font-size:13px;margin-bottom:8px}.settings-card select{width:100%;font:inherit;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:10px}.mushaf-empty{text-align:center;color:var(--soft);padding:35px 12px;background:var(--card);border:1px dashed var(--line);border-radius:16px}.lic{display:none!important}
+@media(max-width:390px){header .brand-title{font-size:24px}.mushaf-tabs button{font-size:12px;padding:10px 3px}.mushaf-bottom-nav button{font-size:10px}.mushaf-bottom-nav button .ico{font-size:19px}}
+`;d.head.appendChild(style);
+const header=d.querySelector('header');if(header){header.innerHTML='<div class="brand"><div class="brand-mark">۞</div><div><div class="brand-title">Мусхаф</div><div class="brand-sub">ЧТЕНИЕ · ЗАУЧИВАНИЕ · ДУА</div></div></div><div class="mushaf-head-actions"><button id="th" aria-label="Сменить тему">◐</button><button class="mushaf-icon-btn" aria-label="Закладки" id="head-bookmark">♧</button></div>';d.getElementById('th').onclick=()=>{const root=d.documentElement,dark=root.dataset.theme?root.dataset.theme==='dark':w.matchMedia('(prefers-color-scheme:dark)').matches;root.dataset.theme=dark?'light':'dark'};d.getElementById('head-bookmark').onclick=()=>w.show('bookmarks')}
+const main=d.querySelector('main'),tabs=d.createElement('div');tabs.className='mushaf-tabs';tabs.innerHTML='<button data-route="read" class="active">◧ &nbsp;Коран</button><button data-route="bookmarks">♧ &nbsp;Закладки</button><button data-route="adh">♧ &nbsp;Дуа</button>';header.insertAdjacentElement('afterend',tabs);
+const shortcuts=d.createElement('div');shortcuts.className='study-shortcuts';shortcuts.innerHTML='<button data-route="mem"><span>۞</span><div>Заучивание<small style="display:block;color:var(--soft);font-weight:400">Хифз Корана</small></div></button><button data-route="rep"><span>↻</span><div>Повторение<small style="display:block;color:var(--soft);font-weight:400">Закрепить аяты</small></div></button>';d.getElementById('rb').insertAdjacentElement('afterend',shortcuts);
+const extra=d.createElement('section');extra.className='mushaf-extra';extra.id='mushaf-extra';main.appendChild(extra);
+const bottom=d.createElement('nav');bottom.className='mushaf-bottom-nav';bottom.innerHTML='<button data-route="read" class="active"><span class="ico">⌂</span>Главная</button><button data-route="srch"><span class="ico">⌕</span>Поиск</button><button data-route="bookmarks"><span class="ico">♧</span>Закладки</button><button data-route="adh"><span class="ico">♧</span>Дуа</button><button data-route="settings"><span class="ico">⚙</span>Настройки</button>';d.body.appendChild(bottom);
+const oldShow=w.show,getMarks=()=>{try{return JSON.parse(w.localStorage.getItem('mushaf_bookmarks')||'[]')}catch(e){return[]}},putMarks=x=>{try{w.localStorage.setItem('mushaf_bookmarks',JSON.stringify(x))}catch(e){}};
+function renderMarks(){const marks=getMarks();extra.innerHTML='<h2>Сохранённые аяты</h2>'+(marks.length?marks.map((m,i)=>'<div class="bookmark-item"><div style="display:flex;justify-content:space-between;gap:10px"><b>'+m.name+' · аят '+(m.a+1)+'</b><button data-del="'+i+'">Удалить</button></div><div class="ar" dir="rtl" style="font-size:24px;line-height:2;margin:8px 0">'+m.text+'</div><button data-open="'+i+'">Открыть аят →</button></div>').join(''):'<div class="mushaf-empty">Здесь будут аяты, которые вы сохраните закладкой.</div>');extra.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{const m=getMarks()[+b.dataset.open];if(m){extra.classList.remove('on');w.openAy(m.s,m.a);route('read')}});extra.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const m=getMarks();m.splice(+b.dataset.del,1);putMarks(m);renderMarks()})}
+function renderSettings(){extra.innerHTML='<h2>Настройки</h2><div class="settings-card"><label>Чтец Корана</label></div><div class="settings-card"><label>Оформление</label><button id="theme-choice" class="b ghost" style="width:100%">Переключить светлую / тёмную тему</button></div><div class="settings-card"><label>Режим страницы</label><button id="orientation-choice" class="b ghost" style="width:100%">↔ Поворот экрана</button></div><p class="lbl" style="text-align:center">Выбор чтеца влияет на озвучивание аятов. Аудио загружается при подключении к интернету.</p>';const rb=d.getElementById('rb'),card=extra.querySelector('.settings-card');if(rb){rb.style.display='block';rb.style.margin='0';card.appendChild(rb)}extra.querySelector('#theme-choice').onclick=()=>d.getElementById('th').click();extra.querySelector('#orientation-choice').onclick=()=>w.rotateScreen()}
+function route(t){const isExtra=t==='bookmarks'||t==='settings';extra.classList.toggle('on',isExtra);shortcuts.style.display=t==='read'?'grid':'none';if(isExtra){d.querySelectorAll('.pane').forEach(p=>{p.style.display='none';p.classList.remove('on')});if(t==='bookmarks')renderMarks();else renderSettings()}else{extra.classList.remove('on');d.querySelectorAll('.pane').forEach(p=>p.style.display='');oldShow(t)}tabs.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.route===t));bottom.querySelectorAll('button').forEach(b=>b.classList.toggle('active',b.dataset.route===t));}
+w.show=function(t){route(t)};tabs.querySelectorAll('button').forEach(b=>b.onclick=()=>route(b.dataset.route));bottom.querySelectorAll('button').forEach(b=>b.onclick=()=>route(b.dataset.route));shortcuts.querySelectorAll('button').forEach(b=>b.onclick=()=>route(b.dataset.route));
+const oldTf=w.tf;w.tf=function(si,ai){oldTf(si,ai);setTimeout(()=>{const pane=d.getElementById('taf');if(!pane||pane.querySelector('#save-current-ayah'))return;let s;try{s=w.eval('S['+si+']')}catch(e){}if(!s)return;const btn=d.createElement('button');btn.id='save-current-ayah';btn.className='b ghost';btn.textContent='♧ Сохранить аят';btn.onclick=()=>{const marks=getMarks();if(!marks.some(m=>m.s===si&&m.a===ai))marks.unshift({s:si,a:ai,name:s.name,text:s.a[ai]});putMarks(marks);btn.textContent='✓ Аят сохранён'};const controls=pane.querySelector('.ctl');if(controls)controls.appendChild(btn);else pane.prepend(btn)},100)};
+route('read');
+});})();
+</script></body></html>
