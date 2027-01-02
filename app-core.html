@@ -248,7 +248,7 @@ function live(m){if(!vm||curTab!=m)return;stopRec();const idx=m=='mem'?st.mem.i:
  run()}
 async function okf(m){stopRec();pt(0,-1,1);chime();vnDone();const c=$('cw');if(c)c.parentNode.classList.add('ok');
  await new Promise(r=>setTimeout(r,700));
- if(m=='mem'){st.mem.i++;const n=S[cur].a.length;if(st.mem.i>=n){vm=0;draw('mem');return}
+ if(m=='mem'){st.mem.i++;try{localStorage.setItem('mh:'+cur,st.mem.i)}catch(e){}const n=S[cur].a.length;if(st.mem.i>=n){vm=0;draw('mem');return}
   const l=$('hl2');if(l)l.textContent=S[cur].n+'. '+S[cur].name+' · аят '+(st.mem.i+1)+' из '+n;const pb=$('hprog');if(pb)pb.style.width=(st.mem.i/n*100)+'%';
   if(pgOf(S[cur].n,st.mem.i+1)!=HP)await drH();else await selA();
   if(vm)live('mem')}
@@ -309,18 +309,23 @@ async function feed(p){const my=rq,u=await pimg(p);if(my!=rq)return;if(!u){drD()
 function sync(p){if(p==pg)return;pg=p;const f=PG[p-1];cur=f[0]-1;$('ss').value=cur;$('ps').value=p;$('js').value=juzOf(f[0],f[1]);try{localStorage.setItem('qp',p);localStorage.setItem('qc',cur)}catch(e){}const v=$('vp');if(v)v.textContent='Стр. '+p}
 async function drH(){const my=++hq,s=S[cur],i=st.mem.i,p=pgOf(s.n,i+1);HP=p;
  const D=await ldp(p);if(my!=hq)return;let box=$('hp');if(!box)return;
- if(!D){box.innerHTML='<p class="lbl" style="text-align:center">Для страницы нужен интернет. Можно тренироваться во вкладке «Повторение».</p>';return}
+ if(!D){
+  const words=wds(s.a[i]||'').map((word,k)=>`<span class="w hw" data-v="${s.n}:${i+1}" data-w="${k+1}" onclick="tf(cur,st.mem.i)">${word}</span>`).join(' ');
+  box.innerHTML='<div class="sheet hifz-fallback"><div class="pt"><span class="ar">'+s.ar+'</span><b>'+s.name+'</b><span>Аят '+(i+1)+'</span></div><div class="mw"><div id="ht" class="mt"><div class="ln">'+words+'</div></div></div><p class="lbl" style="text-align:center">Локальный режим хифза · интернет для этой страницы не требуется</p></div>';
+  CE=[...box.querySelectorAll('.hw')];HN=wds(s.a[i]||'').map(x=>norm(x)).filter(Boolean);fit('ht');await selA();return
+ }
  await Promise.all([p>1?ldp(p-1):0,p<604?ldp(p+1):0]);if(my!=hq)return;box=$('hp');if(!box)return;
  box.innerHTML='<div class="sheet"><div class="mw"><div id="ht" class="mt">'+D.lines.map(l=>{
   if(l.type=='surah-header')return`<div class="sh2">${l.text}</div>`;
   if(l.type=='basmala')return`<div class="ln ct">${S[0].a[0]}</div>`;
-  return'<div class="ln">'+(l.words||[]).map(w=>{const m=w.location.split(':'),t=w.word.match(/^(.*?)\s*([\u0660-\u0669]+)$/),x=t?t[1]:w.word;
-   return`<span class="w hw${+m[0]-1==cur&&+m[1]-1<i?' on':''}" data-v="${m[0]}:${m[1]}" data-w="${m[2]}">${x}</span>`+(t?`<span class="vn${+m[0]-1==cur&&+m[1]-1<i?' dn':''}">${t[2]}</span>`:'')}).join('')+'</div>'}).join('')+'</div></div></div>';
+  return'<div class="ln">'+(l.words||[]).map(w=>{const m=w.location.split(':'),t=w.word.match(/^(.*?)\\s*([\\u0660-\\u0669]+)$/),x=t?t[1]:w.word;
+   return`<span class="w hw${+m[0]-1==cur&&+m[1]-1<i?' on':''}" data-v="${m[0]}:${m[1]}" data-w="${m[2]}" onclick="tf(cur,st.mem.i)">${x}</span>`+(t?`<span class="vn${+m[0]-1==cur&&+m[1]-1<i?' dn':''}">${t[2]}</span>`:'')}).join('')+'</div>'}).join('')+'</div></div></div>';
  fit('ht');document.fonts&&document.fonts.ready.then(()=>fit('ht'));setTimeout(()=>fit('ht'),700);await selA()}
 async function selA(){const s=S[cur],i=st.mem.i,key=s.n+':'+(i+1),p=HP;
  document.querySelectorAll('.hw.cur').forEach(e=>e.classList.remove('cur'));
  const E=[...document.querySelectorAll('.hw[data-v="'+key+'"]')];E.forEach(e=>e.classList.add('cur'));
- const wl=D=>D?D.lines.flatMap(l=>(l.words||[]).filter(w=>w.location.indexOf(key+':')==0).map(w=>({w:+w.location.split(':')[2],t:w.word.replace(/\s*[\u0660-\u0669]+$/,'')}))):[];
+ if(!PC[p]){const words=wds(s.a[i]||'');HN=words.map(x=>norm(x)).filter(Boolean);CE=E;return}
+ const wl=D=>D?D.lines.flatMap(l=>(l.words||[]).filter(w=>w.location.indexOf(key+':')==0).map(w=>({w:+w.location.split(':')[2],t:w.word.replace(/\\s*[\\u0660-\\u0669]+$/,'')}))):[];
  let A=wl(PC[p]);if(A.length&&A[0].w>1&&PC[p-1])A=wl(PC[p-1]).concat(A);
  const last=E[E.length-1];if(last&&!(last.nextElementSibling&&last.nextElementSibling.classList.contains('vn'))&&PC[p+1])A=A.concat(wl(PC[p+1]));
  const em={};E.forEach(e=>em[+e.dataset.w]=e);
@@ -385,7 +390,7 @@ function draw(m){const s=S[cur],t=st[m],n=s.a.length;let h='';
  if(m=='mem'){h+=`<p class="lbl" id="hl2" style="text-align:center">${s.n}. ${s.name} · аят ${Math.min(t.i+1,n)} из ${n}</p><div class="prog"><i id="hprog" style="width:${t.i/n*100}%"></i></div>`+(t.i<n?'<div id="hp"><p class="ld">Загружается страница…</p></div>':'')+(t.i>=n?'<p class="fin">ما شاء الله — сура выучена ✦</p>':ctl(m))}
  else{h+='<p class="lbl">Вот аят — продолжите следующий по памяти:</p>'+row(t.k,s.a[t.k],0)+(t.done?row(t.k+1,s.a[t.k+1],0):rowW(t.k+1,s.a[t.k+1]))+(t.done?'<div class="ctl"><button class="b" onclick="nxt()">Следующий аят</button></div>':ctl(m))}
  $(m).innerHTML=h+`<div id="h${m}"></div>`;if(m=='mem'&&t.i<n&&curTab=='mem')HR=drH()}
-function rst(){vm=0;stopRec();st.mem.i=0;draw('mem')}
+function rst(){vm=0;stopRec();st.mem.i=0;try{localStorage.removeItem('mh:'+cur)}catch(e){}draw('mem')}
 function nxt(){st.rep.k=Math.floor(Math.random()*(S[cur].a.length-1));st.rep.done=0;draw('rep')}
 const tg=m=>S[cur].a[m=='mem'?st.mem.i:st.rep.k+1];
 function hp(ay,miss,said,m,fb,msg){let wi=-1;const w=ay.split(' ').map(x=>{if(!norm(x))return x;wi++;return miss.includes(wi)?`<mark>${x}</mark>`:x}).join(' ');
@@ -407,7 +412,7 @@ function srch(){const raw=$('q').value.trim(),m=raw.match(/^(\d+)\s*[:.]\s*(\d+)
  $('res').innerHTML=h||(q.length>1?'<p class="lbl">Ничего не найдено.</p>':'')}
 function openAy(si,ai){pend=[si,ai];gp(pgOf(S[si].n,ai+1));show('read');applyPend()}
 function setCur(i,p,nd){if(vm){vm=0;stopRec();stopA()}cur=i;dcur=i;pg=p||pgOf(S[i].n,1);try{localStorage.setItem('qc',i)}catch(e){}
- const f=PG[pg-1];$('ss').value=i;$('ps').value=pg;$('js').value=juzOf(f[0],f[1]);sel=0;st.mem.i=0;st.rep.k=Math.floor(Math.random()*(S[i].a.length-1));st.rep.done=0;if(!nd)dr();draw('mem');draw('rep');dt()}
+ const f=PG[pg-1];$('ss').value=i;$('ps').value=pg;$('js').value=juzOf(f[0],f[1]);sel=0;try{st.mem.i=Math.min(S[i].a.length,Math.max(0,+localStorage.getItem('mh:'+i)||0))}catch(e){st.mem.i=0}st.rep.k=Math.floor(Math.random()*(S[i].a.length-1));st.rep.done=0;if(!nd)dr();draw('mem');draw('rep');dt()}
 const T=[['read','قراءة','Чтение'],['mem','حفظ','Заучивание'],['rep','مراجعة','Повторение'],['srch','بحث','Поиск'],['taf','تفسير','Тафсир'],['adh','أذكار','Азкары']];
 $('nv').innerHTML=T.map(t=>`<button data-t="${t[0]}" onclick="show('${t[0]}')"><span class="ar">${t[1]}</span>${t[2]}</button>`).join('');
 function show(t){if(vm&&t!=curTab){vm=0;stopA();stopRec()}curTab=t;if(t=='adh'&&S.length)ad();if(S.length){if(dcur!=cur){dcur=cur;draw('mem');draw('rep');dt()}else if(t=='mem'||t=='rep')draw(t)}document.querySelectorAll('.pane').forEach(p=>p.classList.toggle('on',p.id==t));
